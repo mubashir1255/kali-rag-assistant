@@ -1,0 +1,1840 @@
+{
+  "version": "1.0",
+  "truncation": null,
+  "padding": null,
+  "added_tokens": [
+    {
+      "id": 0,
+      "content": "<unk>",
+      "single_word": false,
+      "lstrip": false,
+      "rstrip": false,
+      "normalized": false,
+      "special": true
+    },
+    {
+      "id": 1,
+      "content": "<pad>",
+      "single_word": false,
+      "lstrip": false,
+      "rstrip": false,
+      "normalized": false,
+      "special": true
+    },
+    {
+      "id": 2,
+      "content": "<eos>",
+      "single_word": false,
+      "lstrip": false,
+      "rstrip": false,
+      "normalized": false,
+      "special": true
+    }
+  ],
+  "normalizer": null,
+  "pre_tokenizer": {
+    "type": "Whitespace"
+  },
+  "post_processor": null,
+  "decoder": null,
+  "model": {
+    "type": "BPE",
+    "dropout": null,
+    "unk_token": "<unk>",
+    "continuing_subword_prefix": null,
+    "end_of_word_suffix": null,
+    "fuse_unk": false,
+    "byte_fallback": false,
+    "ignore_merges": false,
+    "vocab": {
+      "<unk>": 0,
+      "<pad>": 1,
+      "<eos>": 2,
+      "!": 3,
+      ",": 4,
+      ".": 5,
+      "2": 6,
+      "6": 7,
+      "8": 8,
+      ":": 9,
+      ";": 10,
+      "<": 11,
+      ">": 12,
+      "?": 13,
+      "A": 14,
+      "B": 15,
+      "C": 16,
+      "D": 17,
+      "G": 18,
+      "H": 19,
+      "I": 20,
+      "L": 21,
+      "S": 22,
+      "T": 23,
+      "U": 24,
+      "W": 25,
+      "Y": 26,
+      "a": 27,
+      "b": 28,
+      "c": 29,
+      "d": 30,
+      "e": 31,
+      "f": 32,
+      "g": 33,
+      "h": 34,
+      "i": 35,
+      "k": 36,
+      "l": 37,
+      "m": 38,
+      "n": 39,
+      "o": 40,
+      "p": 41,
+      "q": 42,
+      "r": 43,
+      "s": 44,
+      "t": 45,
+      "u": 46,
+      "v": 47,
+      "w": 48,
+      "x": 49,
+      "y": 50,
+      "er": 51,
+      "ou": 52,
+      "you": 53,
+      "ot": 54,
+      "an": 55,
+      "eo": 56,
+      "Bot": 57,
+      "Us": 58,
+      "eos": 59,
+      "User": 60,
+      "in": 61,
+      "re": 62,
+      "at": 63,
+      "el": 64,
+      "ing": 65,
+      "al": 66,
+      "am": 67,
+      "th": 68,
+      "is": 69,
+      "on": 70,
+      "are": 71,
+      "your": 72,
+      "do": 73,
+      "hat": 74,
+      "li": 75,
+      "lo": 76,
+      "om": 77,
+      "ad": 78,
+      "ee": 79,
+      "ke": 80,
+      "ow": 81,
+      "and": 82,
+      "as": 83,
+      "en": 84,
+      "es": 85,
+      "me": 86,
+      "od": 87,
+      "or": 88,
+      "ut": 89,
+      "ver": 90,
+      "like": 91,
+      "How": 92,
+      "What": 93,
+      "can": 94,
+      "ar": 95,
+      "ay": 96,
+      "cal": 97,
+      "ey": 98,
+      "for": 99,
+      "gh": 100,
+      "lu": 101,
+      "ne": 102,
+      "of": 103,
+      "pr": 104,
+      "tw": 105,
+      "ye": 106,
+      "ank": 107,
+      "ell": 108,
+      "ist": 109,
+      "ons": 110,
+      "omp": 111,
+      "?!": 112,
+      "??": 113,
+      "hel": 114,
+      "ag": 115,
+      "av": 116,
+      "bye": 117,
+      "ch": 118,
+      "cu": 119,
+      "day": 120,
+      "ed": 121,
+      "et": 122,
+      "fou": 123,
+      "gu": 124,
+      "gen": 125,
+      "ic": 126,
+      "il": 127,
+      "ith": 128,
+      "igh": 129,
+      "ions": 130,
+      "ld": 131,
+      "lan": 132,
+      "lat": 133,
+      "lee": 134,
+      "nn": 135,
+      "not": 136,
+      "ood": 137,
+      "plu": 138,
+      "qu": 139,
+      "ru": 140,
+      "ral": 141,
+      "se": 142,
+      "sp": 143,
+      "sist": 144,
+      "slee": 145,
+      "to": 146,
+      "tr": 147,
+      "ural": 148,
+      "with": 149,
+      "ere": 150,
+      "erat": 151,
+      "ans": 152,
+      "ink": 153,
+      "real": 154,
+      "read": 155,
+      "think": 156,
+      "local": 157,
+      "assist": 158,
+      "neural": 159,
+      "promp": 160,
+      "help": 161,
+      "age": 162,
+      "guage": 163,
+      "generat": 164,
+      "ight": 165,
+      "language": 166,
+      "nning": 167,
+      "oodbye": 168,
+      "plus": 169,
+      "running": 170,
+      "sleep": 171,
+      "prompt": 172,
+      "Goodbye": 173,
+      "Hi": 174,
+      "Hel": 175,
+      "Hey": 176,
+      "See": 177,
+      "Hello": 178,
+      "Th": 179,
+      "Tell": 180,
+      "Wh": 181,
+      "wh": 182,
+      "thank": 183,
+      "Thank": 184,
+      "what": 185,
+      "AI": 186,
+      "Gl": 187,
+      "Hon": 188,
+      "Hav": 189,
+      "It": 190,
+      "Let": 191,
+      "Ta": 192,
+      "Tw": 193,
+      "You": 194,
+      "ab": 195,
+      "ac": 196,
+      "ah": 197,
+      "aeo": 198,
+      "ain": 199,
+      "bl": 200,
+      "bas": 201,
+      "but": 202,
+      "blu": 203,
+      "co": 204,
+      "cr": 205,
+      "cy": 206,
+      "cou": 207,
+      "con": 208,
+      "care": 209,
+      "chat": 210,
+      "com": 211,
+      "ces": 212,
+      "cut": 213,
+      "comp": 214,
+      "ex": 215,
+      "ead": 216,
+      "ever": 217,
+      "equ": 218,
+      "eight": 219,
+      "ecut": 220,
+      "fr": 221,
+      "fu": 222,
+      "fav": 223,
+      "fac": 224,
+      "go": 225,
+      "gre": 226,
+      "gist": 227,
+      "hu": 228,
+      "had": 229,
+      "if": 230,
+      "it": 231,
+      "ibl": 232,
+      "kn": 233,
+      "king": 234,
+      "ly": 235,
+      "mer": 236,
+      "man": 237,
+      "mod": 238,
+      "mil": 239,
+      "nd": 240,
+      "nam": 241,
+      "nee": 242,
+      "nic": 243,
+      "oon": 244,
+      "oil": 245,
+      "old": 246,
+      "oces": 247,
+      "pot": 248,
+      "put": 249,
+      "par": 250,
+      "right": 251,
+      "st": 252,
+      "sel": 253,
+      "sand": 254,
+      "sen": 255,
+      "sof": 256,
+      "scr": 257,
+      "shad": 258,
+      "soon": 259,
+      "tal": 260,
+      "tod": 261,
+      "tions": 262,
+      "wer": 263,
+      "wel": 264,
+      "well": 265,
+      "yth": 266,
+      "out": 267,
+      "ousand": 268,
+      "ant": 269,
+      "aning": 270,
+      "anyth": 271,
+      "input": 272,
+      "resp": 273,
+      "atch": 274,
+      "else": 275,
+      "als": 276,
+      "amet": 277,
+      "there": 278,
+      "thousand": 279,
+      "yoursel": 280,
+      "doing": 281,
+      "lion": 282,
+      "ligh": 283,
+      "lor": 284,
+      "logist": 285,
+      "asking": 286,
+      "enever": 287,
+      "estions": 288,
+      "meaning": 289,
+      "orit": 290,
+      "uter": 291,
+      "very": 292,
+      "verse": 293,
+      "ars": 294,
+      "arch": 295,
+      "calcu": 296,
+      "former": 297,
+      "never": 298,
+      "proces": 299,
+      "two": 300,
+      "tware": 301,
+      "tweight": 302,
+      "years": 303,
+      "onses": 304,
+      "cust": 305,
+      "edibl": 306,
+      "four": 307,
+      "found": 308,
+      "later": 309,
+      "lations": 310,
+      "questions": 311,
+      "spoil": 312,
+      "trans": 313,
+      "train": 314,
+      "answer": 315,
+      "ready": 316,
+      "reading": 317,
+      "locally": 318,
+      "assistant": 319,
+      "generate": 320,
+      "generating": 321,
+      "prompts": 322,
+      "whenever": 323,
+      "Glad": 324,
+      "Honey": 325,
+      "Have": 326,
+      "Take": 327,
+      "Two": 328,
+      "about": 329,
+      "ahead": 330,
+      "aeologist": 331,
+      "basic": 332,
+      "blue": 333,
+      "color": 334,
+      "cyan": 335,
+      "could": 336,
+      "converse": 337,
+      "come": 338,
+      "computer": 339,
+      "execut": 340,
+      "equals": 341,
+      "from": 342,
+      "ful": 343,
+      "favorit": 344,
+      "fact": 345,
+      "going": 346,
+      "great": 347,
+      "human": 348,
+      "know": 349,
+      "model": 350,
+      "million": 351,
+      "name": 352,
+      "need": 353,
+      "nice": 354,
+      "pots": 355,
+      "paramet": 356,
+      "send": 357,
+      "software": 358,
+      "scratch": 359,
+      "shades": 360,
+      "talk": 361,
+      "today": 362,
+      "welcome": 363,
+      "anything": 364,
+      "responses": 365,
+      "thousands": 366,
+      "yourself": 367,
+      "lightweight": 368,
+      "meaningful": 369,
+      "archaeologist": 370,
+      "calculations": 371,
+      "process": 372,
+      "custom": 373,
+      "edible": 374,
+      "spoils": 375,
+      "transformer": 376,
+      "trained": 377,
+      "executing": 378,
+      "favorite": 379,
+      "parameter": 380,
+      "archaeologists": 381,
+      "Are": 382,
+      "Can": 383,
+      "Do": 384,
+      "Who": 385,
+      "Where": 386,
+      "Thanks": 387,
+      "tell": 388,
+      "goodbye": 389,
+      "hi": 390,
+      "how": 391,
+      "hey": 392,
+      "see": 393,
+      "hello": 394,
+      "who": 395,
+      "where": 396,
+      "thanks": 397
+    },
+    "merges": [
+      [
+        "e",
+        "r"
+      ],
+      [
+        "o",
+        "u"
+      ],
+      [
+        "y",
+        "ou"
+      ],
+      [
+        "o",
+        "t"
+      ],
+      [
+        "a",
+        "n"
+      ],
+      [
+        "e",
+        "o"
+      ],
+      [
+        "B",
+        "ot"
+      ],
+      [
+        "U",
+        "s"
+      ],
+      [
+        "eo",
+        "s"
+      ],
+      [
+        "Us",
+        "er"
+      ],
+      [
+        "i",
+        "n"
+      ],
+      [
+        "r",
+        "e"
+      ],
+      [
+        "a",
+        "t"
+      ],
+      [
+        "e",
+        "l"
+      ],
+      [
+        "in",
+        "g"
+      ],
+      [
+        "a",
+        "l"
+      ],
+      [
+        "a",
+        "m"
+      ],
+      [
+        "t",
+        "h"
+      ],
+      [
+        "i",
+        "s"
+      ],
+      [
+        "o",
+        "n"
+      ],
+      [
+        "a",
+        "re"
+      ],
+      [
+        "you",
+        "r"
+      ],
+      [
+        "d",
+        "o"
+      ],
+      [
+        "h",
+        "at"
+      ],
+      [
+        "l",
+        "i"
+      ],
+      [
+        "l",
+        "o"
+      ],
+      [
+        "o",
+        "m"
+      ],
+      [
+        "a",
+        "d"
+      ],
+      [
+        "e",
+        "e"
+      ],
+      [
+        "k",
+        "e"
+      ],
+      [
+        "o",
+        "w"
+      ],
+      [
+        "an",
+        "d"
+      ],
+      [
+        "a",
+        "s"
+      ],
+      [
+        "e",
+        "n"
+      ],
+      [
+        "e",
+        "s"
+      ],
+      [
+        "m",
+        "e"
+      ],
+      [
+        "o",
+        "d"
+      ],
+      [
+        "o",
+        "r"
+      ],
+      [
+        "u",
+        "t"
+      ],
+      [
+        "v",
+        "er"
+      ],
+      [
+        "li",
+        "ke"
+      ],
+      [
+        "H",
+        "ow"
+      ],
+      [
+        "W",
+        "hat"
+      ],
+      [
+        "c",
+        "an"
+      ],
+      [
+        "a",
+        "r"
+      ],
+      [
+        "a",
+        "y"
+      ],
+      [
+        "c",
+        "al"
+      ],
+      [
+        "e",
+        "y"
+      ],
+      [
+        "f",
+        "or"
+      ],
+      [
+        "g",
+        "h"
+      ],
+      [
+        "l",
+        "u"
+      ],
+      [
+        "n",
+        "e"
+      ],
+      [
+        "o",
+        "f"
+      ],
+      [
+        "p",
+        "r"
+      ],
+      [
+        "t",
+        "w"
+      ],
+      [
+        "y",
+        "e"
+      ],
+      [
+        "an",
+        "k"
+      ],
+      [
+        "el",
+        "l"
+      ],
+      [
+        "is",
+        "t"
+      ],
+      [
+        "on",
+        "s"
+      ],
+      [
+        "om",
+        "p"
+      ],
+      [
+        "?",
+        "!"
+      ],
+      [
+        "?",
+        "?"
+      ],
+      [
+        "h",
+        "el"
+      ],
+      [
+        "a",
+        "g"
+      ],
+      [
+        "a",
+        "v"
+      ],
+      [
+        "b",
+        "ye"
+      ],
+      [
+        "c",
+        "h"
+      ],
+      [
+        "c",
+        "u"
+      ],
+      [
+        "d",
+        "ay"
+      ],
+      [
+        "e",
+        "d"
+      ],
+      [
+        "e",
+        "t"
+      ],
+      [
+        "f",
+        "ou"
+      ],
+      [
+        "g",
+        "u"
+      ],
+      [
+        "g",
+        "en"
+      ],
+      [
+        "i",
+        "c"
+      ],
+      [
+        "i",
+        "l"
+      ],
+      [
+        "i",
+        "th"
+      ],
+      [
+        "i",
+        "gh"
+      ],
+      [
+        "i",
+        "ons"
+      ],
+      [
+        "l",
+        "d"
+      ],
+      [
+        "l",
+        "an"
+      ],
+      [
+        "l",
+        "at"
+      ],
+      [
+        "l",
+        "ee"
+      ],
+      [
+        "n",
+        "n"
+      ],
+      [
+        "n",
+        "ot"
+      ],
+      [
+        "o",
+        "od"
+      ],
+      [
+        "p",
+        "lu"
+      ],
+      [
+        "q",
+        "u"
+      ],
+      [
+        "r",
+        "u"
+      ],
+      [
+        "r",
+        "al"
+      ],
+      [
+        "s",
+        "e"
+      ],
+      [
+        "s",
+        "p"
+      ],
+      [
+        "s",
+        "ist"
+      ],
+      [
+        "s",
+        "lee"
+      ],
+      [
+        "t",
+        "o"
+      ],
+      [
+        "t",
+        "r"
+      ],
+      [
+        "u",
+        "ral"
+      ],
+      [
+        "w",
+        "ith"
+      ],
+      [
+        "er",
+        "e"
+      ],
+      [
+        "er",
+        "at"
+      ],
+      [
+        "an",
+        "s"
+      ],
+      [
+        "in",
+        "k"
+      ],
+      [
+        "re",
+        "al"
+      ],
+      [
+        "re",
+        "ad"
+      ],
+      [
+        "th",
+        "ink"
+      ],
+      [
+        "lo",
+        "cal"
+      ],
+      [
+        "as",
+        "sist"
+      ],
+      [
+        "ne",
+        "ural"
+      ],
+      [
+        "pr",
+        "omp"
+      ],
+      [
+        "hel",
+        "p"
+      ],
+      [
+        "ag",
+        "e"
+      ],
+      [
+        "gu",
+        "age"
+      ],
+      [
+        "gen",
+        "erat"
+      ],
+      [
+        "igh",
+        "t"
+      ],
+      [
+        "lan",
+        "guage"
+      ],
+      [
+        "nn",
+        "ing"
+      ],
+      [
+        "ood",
+        "bye"
+      ],
+      [
+        "plu",
+        "s"
+      ],
+      [
+        "ru",
+        "nning"
+      ],
+      [
+        "slee",
+        "p"
+      ],
+      [
+        "promp",
+        "t"
+      ],
+      [
+        "G",
+        "oodbye"
+      ],
+      [
+        "H",
+        "i"
+      ],
+      [
+        "H",
+        "el"
+      ],
+      [
+        "H",
+        "ey"
+      ],
+      [
+        "S",
+        "ee"
+      ],
+      [
+        "Hel",
+        "lo"
+      ],
+      [
+        "T",
+        "h"
+      ],
+      [
+        "T",
+        "ell"
+      ],
+      [
+        "W",
+        "h"
+      ],
+      [
+        "w",
+        "h"
+      ],
+      [
+        "th",
+        "ank"
+      ],
+      [
+        "Th",
+        "ank"
+      ],
+      [
+        "w",
+        "hat"
+      ],
+      [
+        "A",
+        "I"
+      ],
+      [
+        "G",
+        "l"
+      ],
+      [
+        "H",
+        "on"
+      ],
+      [
+        "H",
+        "av"
+      ],
+      [
+        "I",
+        "t"
+      ],
+      [
+        "L",
+        "et"
+      ],
+      [
+        "T",
+        "a"
+      ],
+      [
+        "T",
+        "w"
+      ],
+      [
+        "Y",
+        "ou"
+      ],
+      [
+        "a",
+        "b"
+      ],
+      [
+        "a",
+        "c"
+      ],
+      [
+        "a",
+        "h"
+      ],
+      [
+        "a",
+        "eo"
+      ],
+      [
+        "a",
+        "in"
+      ],
+      [
+        "b",
+        "l"
+      ],
+      [
+        "b",
+        "as"
+      ],
+      [
+        "b",
+        "ut"
+      ],
+      [
+        "b",
+        "lu"
+      ],
+      [
+        "c",
+        "o"
+      ],
+      [
+        "c",
+        "r"
+      ],
+      [
+        "c",
+        "y"
+      ],
+      [
+        "c",
+        "ou"
+      ],
+      [
+        "c",
+        "on"
+      ],
+      [
+        "c",
+        "are"
+      ],
+      [
+        "c",
+        "hat"
+      ],
+      [
+        "c",
+        "om"
+      ],
+      [
+        "c",
+        "es"
+      ],
+      [
+        "c",
+        "ut"
+      ],
+      [
+        "c",
+        "omp"
+      ],
+      [
+        "e",
+        "x"
+      ],
+      [
+        "e",
+        "ad"
+      ],
+      [
+        "e",
+        "ver"
+      ],
+      [
+        "e",
+        "qu"
+      ],
+      [
+        "e",
+        "ight"
+      ],
+      [
+        "e",
+        "cut"
+      ],
+      [
+        "f",
+        "r"
+      ],
+      [
+        "f",
+        "u"
+      ],
+      [
+        "f",
+        "av"
+      ],
+      [
+        "f",
+        "ac"
+      ],
+      [
+        "g",
+        "o"
+      ],
+      [
+        "g",
+        "re"
+      ],
+      [
+        "g",
+        "ist"
+      ],
+      [
+        "h",
+        "u"
+      ],
+      [
+        "h",
+        "ad"
+      ],
+      [
+        "i",
+        "f"
+      ],
+      [
+        "i",
+        "t"
+      ],
+      [
+        "i",
+        "bl"
+      ],
+      [
+        "k",
+        "n"
+      ],
+      [
+        "k",
+        "ing"
+      ],
+      [
+        "l",
+        "y"
+      ],
+      [
+        "m",
+        "er"
+      ],
+      [
+        "m",
+        "an"
+      ],
+      [
+        "m",
+        "od"
+      ],
+      [
+        "m",
+        "il"
+      ],
+      [
+        "n",
+        "d"
+      ],
+      [
+        "n",
+        "am"
+      ],
+      [
+        "n",
+        "ee"
+      ],
+      [
+        "n",
+        "ic"
+      ],
+      [
+        "o",
+        "on"
+      ],
+      [
+        "o",
+        "il"
+      ],
+      [
+        "o",
+        "ld"
+      ],
+      [
+        "o",
+        "ces"
+      ],
+      [
+        "p",
+        "ot"
+      ],
+      [
+        "p",
+        "ut"
+      ],
+      [
+        "p",
+        "ar"
+      ],
+      [
+        "r",
+        "ight"
+      ],
+      [
+        "s",
+        "t"
+      ],
+      [
+        "s",
+        "el"
+      ],
+      [
+        "s",
+        "and"
+      ],
+      [
+        "s",
+        "en"
+      ],
+      [
+        "s",
+        "of"
+      ],
+      [
+        "s",
+        "cr"
+      ],
+      [
+        "s",
+        "had"
+      ],
+      [
+        "s",
+        "oon"
+      ],
+      [
+        "t",
+        "al"
+      ],
+      [
+        "t",
+        "od"
+      ],
+      [
+        "t",
+        "ions"
+      ],
+      [
+        "w",
+        "er"
+      ],
+      [
+        "w",
+        "el"
+      ],
+      [
+        "w",
+        "ell"
+      ],
+      [
+        "y",
+        "th"
+      ],
+      [
+        "ou",
+        "t"
+      ],
+      [
+        "ou",
+        "sand"
+      ],
+      [
+        "an",
+        "t"
+      ],
+      [
+        "an",
+        "ing"
+      ],
+      [
+        "an",
+        "yth"
+      ],
+      [
+        "in",
+        "put"
+      ],
+      [
+        "re",
+        "sp"
+      ],
+      [
+        "at",
+        "ch"
+      ],
+      [
+        "el",
+        "se"
+      ],
+      [
+        "al",
+        "s"
+      ],
+      [
+        "am",
+        "et"
+      ],
+      [
+        "th",
+        "ere"
+      ],
+      [
+        "th",
+        "ousand"
+      ],
+      [
+        "your",
+        "sel"
+      ],
+      [
+        "do",
+        "ing"
+      ],
+      [
+        "li",
+        "on"
+      ],
+      [
+        "li",
+        "gh"
+      ],
+      [
+        "lo",
+        "r"
+      ],
+      [
+        "lo",
+        "gist"
+      ],
+      [
+        "as",
+        "king"
+      ],
+      [
+        "en",
+        "ever"
+      ],
+      [
+        "es",
+        "tions"
+      ],
+      [
+        "me",
+        "aning"
+      ],
+      [
+        "or",
+        "it"
+      ],
+      [
+        "ut",
+        "er"
+      ],
+      [
+        "ver",
+        "y"
+      ],
+      [
+        "ver",
+        "se"
+      ],
+      [
+        "ar",
+        "s"
+      ],
+      [
+        "ar",
+        "ch"
+      ],
+      [
+        "cal",
+        "cu"
+      ],
+      [
+        "for",
+        "mer"
+      ],
+      [
+        "ne",
+        "ver"
+      ],
+      [
+        "pr",
+        "oces"
+      ],
+      [
+        "tw",
+        "o"
+      ],
+      [
+        "tw",
+        "are"
+      ],
+      [
+        "tw",
+        "eight"
+      ],
+      [
+        "ye",
+        "ars"
+      ],
+      [
+        "ons",
+        "es"
+      ],
+      [
+        "cu",
+        "st"
+      ],
+      [
+        "ed",
+        "ibl"
+      ],
+      [
+        "fou",
+        "r"
+      ],
+      [
+        "fou",
+        "nd"
+      ],
+      [
+        "lat",
+        "er"
+      ],
+      [
+        "lat",
+        "ions"
+      ],
+      [
+        "qu",
+        "estions"
+      ],
+      [
+        "sp",
+        "oil"
+      ],
+      [
+        "tr",
+        "ans"
+      ],
+      [
+        "tr",
+        "ain"
+      ],
+      [
+        "ans",
+        "wer"
+      ],
+      [
+        "read",
+        "y"
+      ],
+      [
+        "read",
+        "ing"
+      ],
+      [
+        "local",
+        "ly"
+      ],
+      [
+        "assist",
+        "ant"
+      ],
+      [
+        "generat",
+        "e"
+      ],
+      [
+        "generat",
+        "ing"
+      ],
+      [
+        "prompt",
+        "s"
+      ],
+      [
+        "wh",
+        "enever"
+      ],
+      [
+        "Gl",
+        "ad"
+      ],
+      [
+        "Hon",
+        "ey"
+      ],
+      [
+        "Hav",
+        "e"
+      ],
+      [
+        "Ta",
+        "ke"
+      ],
+      [
+        "Tw",
+        "o"
+      ],
+      [
+        "ab",
+        "out"
+      ],
+      [
+        "ah",
+        "ead"
+      ],
+      [
+        "aeo",
+        "logist"
+      ],
+      [
+        "bas",
+        "ic"
+      ],
+      [
+        "blu",
+        "e"
+      ],
+      [
+        "co",
+        "lor"
+      ],
+      [
+        "cy",
+        "an"
+      ],
+      [
+        "cou",
+        "ld"
+      ],
+      [
+        "con",
+        "verse"
+      ],
+      [
+        "com",
+        "e"
+      ],
+      [
+        "comp",
+        "uter"
+      ],
+      [
+        "ex",
+        "ecut"
+      ],
+      [
+        "equ",
+        "als"
+      ],
+      [
+        "fr",
+        "om"
+      ],
+      [
+        "fu",
+        "l"
+      ],
+      [
+        "fav",
+        "orit"
+      ],
+      [
+        "fac",
+        "t"
+      ],
+      [
+        "go",
+        "ing"
+      ],
+      [
+        "gre",
+        "at"
+      ],
+      [
+        "hu",
+        "man"
+      ],
+      [
+        "kn",
+        "ow"
+      ],
+      [
+        "mod",
+        "el"
+      ],
+      [
+        "mil",
+        "lion"
+      ],
+      [
+        "nam",
+        "e"
+      ],
+      [
+        "nee",
+        "d"
+      ],
+      [
+        "nic",
+        "e"
+      ],
+      [
+        "pot",
+        "s"
+      ],
+      [
+        "par",
+        "amet"
+      ],
+      [
+        "sen",
+        "d"
+      ],
+      [
+        "sof",
+        "tware"
+      ],
+      [
+        "scr",
+        "atch"
+      ],
+      [
+        "shad",
+        "es"
+      ],
+      [
+        "tal",
+        "k"
+      ],
+      [
+        "tod",
+        "ay"
+      ],
+      [
+        "wel",
+        "come"
+      ],
+      [
+        "anyth",
+        "ing"
+      ],
+      [
+        "resp",
+        "onses"
+      ],
+      [
+        "thousand",
+        "s"
+      ],
+      [
+        "yoursel",
+        "f"
+      ],
+      [
+        "ligh",
+        "tweight"
+      ],
+      [
+        "meaning",
+        "ful"
+      ],
+      [
+        "arch",
+        "aeologist"
+      ],
+      [
+        "calcu",
+        "lations"
+      ],
+      [
+        "proces",
+        "s"
+      ],
+      [
+        "cust",
+        "om"
+      ],
+      [
+        "edibl",
+        "e"
+      ],
+      [
+        "spoil",
+        "s"
+      ],
+      [
+        "trans",
+        "former"
+      ],
+      [
+        "train",
+        "ed"
+      ],
+      [
+        "execut",
+        "ing"
+      ],
+      [
+        "favorit",
+        "e"
+      ],
+      [
+        "paramet",
+        "er"
+      ],
+      [
+        "archaeologist",
+        "s"
+      ],
+      [
+        "A",
+        "re"
+      ],
+      [
+        "C",
+        "an"
+      ],
+      [
+        "D",
+        "o"
+      ],
+      [
+        "Wh",
+        "o"
+      ],
+      [
+        "Wh",
+        "ere"
+      ],
+      [
+        "Thank",
+        "s"
+      ],
+      [
+        "t",
+        "ell"
+      ],
+      [
+        "g",
+        "oodbye"
+      ],
+      [
+        "h",
+        "i"
+      ],
+      [
+        "h",
+        "ow"
+      ],
+      [
+        "h",
+        "ey"
+      ],
+      [
+        "s",
+        "ee"
+      ],
+      [
+        "hel",
+        "lo"
+      ],
+      [
+        "wh",
+        "o"
+      ],
+      [
+        "wh",
+        "ere"
+      ],
+      [
+        "thank",
+        "s"
+      ]
+    ]
+  }
+}

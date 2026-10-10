@@ -1,0 +1,9 @@
+torch
+transformers
+fastapi
+uvicorn
+chromadb
+sentence-transformers
+pypdf
+python-multipart
+pydantic

@@ -1,0 +1,21 @@
+# Environments
+venv/
+env/
+ENV/
+
+# Python cache
+__pycache__/
+*.pyc
+
+# Local weights, models, and checkpoints
+*.pt
+*.safetensors
+*.gguf
+*.zip
+models/
+smollm_local/
+
+# Local Vector DB storage & dynamic docs
+rag_storage/
+sample_notes.txt
+*.pdf

@@ -1,0 +1,254 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Local LLM Chatbot</title>
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      background-color: #0b111e;
+      color: #e2e8f0;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      height: 100vh;
+    }
+    .chat-container {
+      width: 95%;
+      max-width: 800px;
+      height: 90vh;
+      background: #111a2e;
+      border: 1px solid #1e293b;
+      border-radius: 12px;
+      display: flex;
+      flex-direction: column;
+      overflow: hidden;
+      box-shadow: 0 10px 25px rgba(0,0,0,0.5);
+    }
+    .chat-header {
+      padding: 16px 20px;
+      background: #152238;
+      border-bottom: 1px solid #1e293b;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+    .chat-title {
+      font-size: 1.1rem;
+      font-weight: 600;
+      color: #38bdf8;
+    }
+    .header-actions {
+      display: flex;
+      gap: 10px;
+      align-items: center;
+    }
+    .btn {
+      background: #1e293b;
+      color: #94a3b8;
+      border: 1px solid #334155;
+      padding: 6px 12px;
+      border-radius: 6px;
+      cursor: pointer;
+      font-size: 0.85rem;
+      transition: all 0.2s;
+    }
+    .btn:hover { background: #334155; color: #f8fafc; }
+    .upload-btn {
+      background: #0369a1;
+      color: #f0f9ff;
+      border: none;
+    }
+    .upload-btn:hover { background: #0284c7; }
+    .status-badge {
+      font-size: 0.75rem;
+      color: #38bdf8;
+      display: none;
+    }
+    .chat-box {
+      flex: 1;
+      padding: 20px;
+      overflow-y: auto;
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+    }
+    .msg {
+      max-width: 80%;
+      padding: 12px 16px;
+      border-radius: 8px;
+      line-height: 1.5;
+      font-size: 0.95rem;
+      word-wrap: break-word;
+      white-space: pre-wrap;
+    }
+    .msg.user {
+      align-self: flex-end;
+      background: #0284c7;
+      color: #fff;
+      border-bottom-right-radius: 2px;
+    }
+    .msg.bot {
+      align-self: flex-start;
+      background: #1a2744;
+      color: #cbd5e1;
+      border: 1px solid #24355a;
+      border-bottom-left-radius: 2px;
+    }
+    .input-area {
+      padding: 16px;
+      background: #152238;
+      border-top: 1px solid #1e293b;
+      display: flex;
+      gap: 12px;
+    }
+    .input-box {
+      flex: 1;
+      background: #0b111e;
+      border: 1px solid #334155;
+      color: #fff;
+      padding: 12px;
+      border-radius: 6px;
+      outline: none;
+      font-size: 0.95rem;
+    }
+    .input-box:focus { border-color: #38bdf8; }
+    .send-btn {
+      background: #0284c7;
+      color: white;
+      border: none;
+      padding: 0 20px;
+      border-radius: 6px;
+      cursor: pointer;
+      font-weight: 500;
+    }
+    .send-btn:hover { background: #0369a1; }
+  </style>
+</head>
+<body>
+
+<div class="chat-container">
+  <div class="chat-header">
+    <div class="chat-title">Local Chat Assistant (SmolLM-135M)</div>
+    <div class="header-actions">
+      <span id="uploadStatus" class="status-badge">Uploading...</span>
+      <input type="file" id="fileInput" accept=".txt,.pdf,.md" style="display: none;" onchange="handleFileUpload(event)">
+      <button class="btn upload-btn" onclick="document.getElementById('fileInput').click()">Upload Doc</button>
+      <button class="btn" onclick="clearChat()">Clear History</button>
+    </div>
+  </div>
+
+  <div class="chat-box" id="chatBox">
+    <div class="msg bot">Hello! I am running locally on your machine. You can chat with me or upload documents (.txt, .pdf) for instant RAG search!</div>
+  </div>
+
+  <div class="input-area">
+    <input type="text" id="userInput" class="input-box" placeholder="Type a message..." onkeydown="if(event.key==='Enter') sendMessage()">
+    <button class="send-btn" onclick="sendMessage()">Send</button>
+  </div>
+</div>
+
+<script>
+  let chatHistory = [];
+
+  function appendMessage(role, text) {
+    const box = document.getElementById("chatBox");
+    const div = document.createElement("div");
+    div.className = `msg ${role}`;
+    div.textContent = text;
+    box.appendChild(div);
+    box.scrollTop = box.scrollHeight;
+    return div;
+  }
+
+  function clearChat() {
+    chatHistory = [];
+    document.getElementById("chatBox").innerHTML = `
+      <div class="msg bot">Hello! I am running locally on your machine. You can chat with me or upload documents (.txt, .pdf) for instant RAG search!</div>
+    `;
+  }
+
+  async function handleFileUpload(event) {
+    const file = event.target.files[0];
+    if (!file) return;
+
+    const statusBadge = document.getElementById("uploadStatus");
+    statusBadge.style.display = "inline";
+    statusBadge.textContent = `Uploading ${file.name}...`;
+
+    const formData = new FormData();
+    formData.append("file", file);
+
+    try {
+      const res = await fetch("http://127.0.0.1:8000/upload", {
+        method: "POST",
+        body: formData
+      });
+      const data = await res.json();
+      statusBadge.textContent = data.message;
+      setTimeout(() => { statusBadge.style.display = "none"; }, 4000);
+    } catch (err) {
+      statusBadge.textContent = "Upload failed.";
+      setTimeout(() => { statusBadge.style.display = "none"; }, 4000);
+    }
+    event.target.value = "";
+  }
+
+  async function sendMessage() {
+    const input = document.getElementById("userInput");
+    const text = input.value.trim();
+    if (!text) return;
+
+    input.value = "";
+    appendMessage("user", text);
+    chatHistory.push({ role: "user", content: text });
+
+    const botMessageElement = appendMessage("bot", "");
+    const box = document.getElementById("chatBox");
+
+    try {
+      const response = await fetch("http://127.0.0.1:8000/chat", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({
+          messages: chatHistory,
+          use_rag: true,
+          max_tokens: 250,
+          temperature: 0.6
+        })
+      });
+
+      const reader = response.body.getReader();
+      const decoder = new TextDecoder();
+      let accumulatedText = "";
+
+      while (true) {
+        const { value, done } = await reader.read();
+        if (done) break;
+
+        const chunk = decoder.decode(value);
+        const lines = chunk.split("\n");
+
+        for (const line of lines) {
+          if (line.startsWith("data: ")) {
+            try {
+              const parsed = JSON.parse(line.slice(6));
+              accumulatedText += parsed.text;
+              botMessageElement.textContent = accumulatedText;
+              box.scrollTop = box.scrollHeight;
+            } catch (e) {}
+          }
+        }
+      }
+
+      chatHistory.push({ role: "assistant", content: accumulatedText });
+    } catch (err) {
+      botMessageElement.textContent = "Error: Could not reach the server.";
+    }
+  }
+</script>
+
+</body>
+</html>
