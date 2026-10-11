@@ -103,7 +103,3 @@ python server.py
 Open `index.html` in your web browser. You can now chat locally or upload `.txt` / `.pdf` files to query your custom documents in real time.
 
 ---
-
-## License
-
-This project is licensed under the MIT License.
