@@ -131,10 +131,14 @@
 
 <div class="chat-container">
   <div class="chat-header">
-    <div class="chat-title">Local Chat Assistant (SmolLM-135M)</div>
+    <div class="chat-title">Local Chat Assistant (Qwen2.5-0.5B)</div>
     <div class="header-actions">
+      <label style="font-size: 0.8rem; color: #94a3b8; display: flex; align-items: center; gap: 6px; cursor: pointer; user-select: none;">
+        <input type="checkbox" id="webSearchToggle" checked>
+        <span>🌐 Web Search & Learn</span>
+      </label>
       <span id="uploadStatus" class="status-badge">Uploading...</span>
-      <input type="file" id="fileInput" accept=".txt,.pdf,.md" style="display: none;" onchange="handleFileUpload(event)">
+      <input type="file" id="fileInput" accept=".txt,.pdf,.md,.html,.htm" style="display: none;" onchange="handleFileUpload(event)">
       <button class="btn upload-btn" onclick="document.getElementById('fileInput').click()">Upload Doc</button>
       <button class="btn" onclick="clearChat()">Clear History</button>
     </div>
@@ -152,6 +156,7 @@
 
 <script>
   let chatHistory = [];
+  const API_BASE = window.location.origin.startsWith("http") ? "" : "http://127.0.0.1:8000";
 
   function appendMessage(role, text) {
     const box = document.getElementById("chatBox");
@@ -182,7 +187,7 @@
     formData.append("file", file);
 
     try {
-      const res = await fetch("http://127.0.0.1:8000/upload", {
+      const res = await fetch(`${API_BASE}/upload`, {
         method: "POST",
         body: formData
       });
@@ -209,12 +214,14 @@
     const box = document.getElementById("chatBox");
 
     try {
-      const response = await fetch("http://127.0.0.1:8000/chat", {
+      const webSearchEnabled = document.getElementById("webSearchToggle") ? document.getElementById("webSearchToggle").checked : true;
+      const response = await fetch(`${API_BASE}/chat`, {
         method: "POST",
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({
           messages: chatHistory,
           use_rag: true,
+          use_web_search: webSearchEnabled,
           max_tokens: 250,
           temperature: 0.6
         })
@@ -235,9 +242,23 @@
           if (line.startsWith("data: ")) {
             try {
               const parsed = JSON.parse(line.slice(6));
-              accumulatedText += parsed.text;
-              botMessageElement.textContent = accumulatedText;
-              box.scrollTop = box.scrollHeight;
+              if (parsed.meta) {
+                const metaDiv = document.createElement("div");
+                metaDiv.style.cssText = "font-size: 0.75rem; color: #38bdf8; margin-bottom: 6px; font-weight: 500;";
+                metaDiv.textContent = parsed.meta;
+                botMessageElement.appendChild(metaDiv);
+              }
+              if (parsed.text) {
+                accumulatedText += parsed.text;
+                let textNode = botMessageElement.querySelector(".bot-text-body");
+                if (!textNode) {
+                  textNode = document.createElement("div");
+                  textNode.className = "bot-text-body";
+                  botMessageElement.appendChild(textNode);
+                }
+                textNode.textContent = accumulatedText;
+                box.scrollTop = box.scrollHeight;
+              }
             } catch (e) {}
           }
         }

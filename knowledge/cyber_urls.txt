@@ -1,0 +1,20 @@
+# Official pages worth indexing. Run: ./venv/bin/python ingest_folder.py --urls-file knowledge/cyber_urls.txt
+# Note: pages that are rendered with JavaScript (e.g. top10.owasp.org) come back empty, so OWASP is loaded from its GitHub Markdown.
+# OWASP Top 10 (2021)
+https://raw.githubusercontent.com/OWASP/Top10/master/2021/docs/en/A00_2021-How_to_start_an_AppSec_program_with_the_OWASP_Top_10.md
+https://raw.githubusercontent.com/OWASP/Top10/master/2021/docs/en/A01_2021-Broken_Access_Control.md
+https://raw.githubusercontent.com/OWASP/Top10/master/2021/docs/en/A02_2021-Cryptographic_Failures.md
+https://raw.githubusercontent.com/OWASP/Top10/master/2021/docs/en/A03_2021-Injection.md
+https://raw.githubusercontent.com/OWASP/Top10/master/2021/docs/en/A04_2021-Insecure_Design.md
+https://raw.githubusercontent.com/OWASP/Top10/master/2021/docs/en/A05_2021-Security_Misconfiguration.md
+https://raw.githubusercontent.com/OWASP/Top10/master/2021/docs/en/A06_2021-Vulnerable_and_Outdated_Components.md
+https://raw.githubusercontent.com/OWASP/Top10/master/2021/docs/en/A07_2021-Identification_and_Authentication_Failures.md
+https://raw.githubusercontent.com/OWASP/Top10/master/2021/docs/en/A08_2021-Software_and_Data_Integrity_Failures.md
+https://raw.githubusercontent.com/OWASP/Top10/master/2021/docs/en/A09_2021-Security_Logging_and_Monitoring_Failures.md
+https://raw.githubusercontent.com/OWASP/Top10/master/2021/docs/en/A10_2021-Server-Side_Request_Forgery_(SSRF).md
+https://raw.githubusercontent.com/OWASP/Top10/master/2021/docs/en/A11_2021-Next_Steps.md
+# Kali Linux docs and tool pages
+https://www.kali.org/docs/general-use/metapackages/
+https://www.kali.org/tools/nmap/
+https://www.kali.org/tools/sqlmap/
+https://www.kali.org/tools/hydra/

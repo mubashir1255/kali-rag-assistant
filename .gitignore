@@ -19,3 +19,13 @@ smollm_local/
 rag_storage/
 sample_notes.txt
 *.pdf
+
+# Downloaded HF / GGUF model folders
+qwen_local/
+qwen_1.5b_local/
+gguf_models/
+smollm_training_checkpoints/
+
+# Chat logs (private conversations, unverified model output)
+chat_log.jsonl
+recent_knowledge.jsonl
