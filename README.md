@@ -1,9 +1,9 @@
-# Local RAG LLM Assistant
+# Local RAG Cybersecurity Assistant
 
-A privacy-focused, low-latency AI chatbot powered by a local transformer architecture, served via an asynchronous FastAPI streaming engine, and augmented with dynamic Retrieval-Augmented Generation (RAG) using ChromaDB.
+A private, offline-first AI chatbot for learning cybersecurity and Kali Linux. It runs **Qwen2.5-1.5B-Instruct** locally on the CPU through llama.cpp, streams answers to a web UI, and grounds them in your own documents (ChromaDB retrieval) or a live web search when needed. It answers in English, Roman Urdu or Urdu.
 
 ![Python](https://img.shields.io/badge/Python-3.12-blue?logo=python)
-![PyTorch](https://img.shields.io/badge/PyTorch-2.0+-red?logo=pytorch)
+![llama.cpp](https://img.shields.io/badge/llama.cpp-GGUF-orange)
 ![FastAPI](https://img.shields.io/badge/FastAPI-0.110+-green?logo=fastapi)
 ![ChromaDB](https://img.shields.io/badge/VectorDB-ChromaDB-purple)
 ![License](https://img.shields.io/badge/License-MIT-green)
@@ -13,24 +13,24 @@ A privacy-focused, low-latency AI chatbot powered by a local transformer archite
 ## Architecture Overview
 
 ```
-User Query / Document (.txt, .pdf)
+User question / uploaded document (.txt .md .pdf .html)
                │
                ▼
    ┌───────────────────────┐
-   │ Dynamic Web Interface │
+   │     Web interface     │  index.html
    └───────────┬───────────┘
                │ HTTP POST / Server-Sent Events (SSE)
                ▼
-   ┌───────────────────────┐       Semantic Similarity
-   │    FastAPI Server     │ ──────────────────────────────┐
-   └───────────┬───────────┘                               ▼
-               │                                ┌──────────────────────┐
-               │ Context Guardrail              │   ChromaDB Storage   │
-               │ (Cosine Distance <= 0.70)      │  (all-MiniLM-L6-v2)  │
-               ▼                                └──────────────────────┘
+   ┌───────────────────────┐   1. search local documents   ┌──────────────────────┐
+   │    FastAPI server     │ ────────────────────────────▶ │   ChromaDB storage   │
+   │      server.py        │                               │  (all-MiniLM-L6-v2)  │
+   └───────────┬───────────┘                               └──────────────────────┘
+               │ 2. no match + factual/recent question?
+               │    → DuckDuckGo + Wikipedia intro
+               ▼
    ┌───────────────────────┐
-   │ SmolLM-135M-Instruct  │
-   │  (PyTorch Inference)  │
+   │ Qwen2.5-1.5B Q4_K_M   │  llm_backend.py (llama.cpp, CPU)
+   │ cybersecurity prompt  │  falls back to HF Transformers (Qwen2.5-0.5B)
    └───────────────────────┘
 ```
 
@@ -38,24 +38,32 @@ User Query / Document (.txt, .pdf)
 
 ## Key Features
 
-- **Modern Transformer Architecture:** Custom implementation of modern LLM primitives in PyTorch, featuring Rotary Positional Embeddings (RoPE), Pre-RMSNorm, and SwiGLU activation functions.
-- **Asynchronous Token Streaming:** Real-time generation powered by Hugging Face's `TextIteratorStreamer` and FastAPI `StreamingResponse` using Server-Sent Events (SSE).
-- **Dynamic In-Browser Document Ingestion:** Upload `.pdf` or `.txt` documents directly through the web UI. Files are extracted, chunked using sliding-window overlap, vectorized via `all-MiniLM-L6-v2`, and indexed into ChromaDB on the fly.
-- **Distance-Threshold Guardrails:** Enforces a cosine distance threshold ($\le 0.70$) to prevent context bleeding during regular conversation while grounding factual queries.
-- **100% Offline & Private:** Fully self-hosted on local hardware with zero external API calls or telemetry.
+- **Runs on a normal laptop:** Qwen2.5-1.5B quantised to 4-bit (Q4_K_M) needs about 1 GB of RAM and no GPU.
+- **Cybersecurity assistant:** the system prompt asks for step-by-step explanations with exact commands, what each flag does, and how to defend against the attack. It assumes you are working in a lab, a CTF or on systems you are authorised to test.
+- **Answers grounded in your documents:** retrieved chunks are labelled with their source, and the model is told to say "I don't know" when the reference does not contain the answer.
+- **Ships with a Kali Linux knowledge pack:** a hand-written Kali reference (setup, nmap, Metasploit, Burp, sqlmap, Hashcat, Hydra, aircrack-ng, privilege escalation, Active Directory, OSINT, forensics, practice labs) plus the OWASP Top 10 and official Kali tool pages.
+- **Smart web search:** only runs for factual or time-sensitive questions. It combines DuckDuckGo snippets with the intro paragraph of the best-matching Wikipedia article.
+- **Long chats never overflow the context:** older messages are dropped automatically to fit the 2048-token window.
+- **Streaming replies** over Server-Sent Events, with in-browser uploads of `.txt`, `.md`, `.pdf` and `.html` files.
+- **Multilingual:** replies in English, Roman Urdu or Urdu script to match the user.
 
 ---
 
 ## Project Structure
 
 ```text
-├── model.py              # PyTorch transformer architecture (RoPE, RMSNorm, SwiGLU)
-├── knowledge_base.py     # Document chunking, vector indexing, and semantic search
-├── server.py             # FastAPI backend with SSE streaming and /upload endpoints
-├── index.html            # Responsive UI with live document upload & chat streaming
-├── requirements.txt      # Project dependencies
-├── .gitignore            # Rules preventing commit of model weights and DB caches
-└── README.md             # Project documentation
+├── server.py                  # FastAPI app: /chat (SSE streaming), /upload, system prompt, search routing
+├── llm_backend.py             # llama.cpp GGUF backend (HF Transformers fallback), history trimming
+├── knowledge_base.py          # Text extraction, chunking, ChromaDB indexing and retrieval
+├── web_search.py              # DuckDuckGo + Wikipedia search
+├── ingest_folder.py           # CLI: load folders, URLs and URL lists into the knowledge base
+├── knowledge/
+│   ├── cybersecurity/
+│   │   └── kali_linux.md      # Kali Linux reference
+│   └── cyber_urls.txt         # OWASP Top 10 + Kali docs to index
+├── index.html                 # Chat UI with document upload and web-search toggle
+├── model.py                   # Experimental from-scratch transformer (RoPE, RMSNorm, SwiGLU); not used by the server
+└── requirements.txt
 ```
 
 ---
@@ -64,12 +72,13 @@ User Query / Document (.txt, .pdf)
 
 ### 1. Prerequisites
 - Python 3.10 or higher
+- About 2 GB of free RAM
 - Linux, macOS, or Windows (WSL2 recommended)
 
-### 2. Setup Environment
+### 2. Set up the environment
 
 ```bash
-git clone https://github.com/<YOUR_GITHUB_USERNAME>/local-rag-llm-assistant.git
+git clone https://github.com/mubashir1255/local-rag-llm-assistant.git
 cd local-rag-llm-assistant
 
 python3 -m venv venv
@@ -77,32 +86,79 @@ source venv/bin/activate
 pip install -r requirements.txt
 ```
 
-### 3. Download the SmolLM Weights
-
-Fetch and cache the `SmolLM-135M-Instruct` checkpoint locally:
+### 3. Download the model
 
 ```bash
-python -c "
-from transformers import AutoModelForCausalLM, AutoTokenizer
-model_id = 'HuggingFaceTB/SmolLM-135M-Instruct'
-tokenizer = AutoTokenizer.from_pretrained(model_id)
-model = AutoModelForCausalLM.from_pretrained(model_id)
-tokenizer.save_pretrained('./smollm_local')
-model.save_pretrained('./smollm_local')
-"
+hf download Qwen/Qwen2.5-1.5B-Instruct-GGUF qwen2.5-1.5b-instruct-q4_k_m.gguf --local-dir ./gguf_models
 ```
 
-### 4. Run the Backend
+If the GGUF file is missing, the server falls back to Hugging Face Transformers with `./qwen_local` (Qwen2.5-0.5B-Instruct):
+
+```bash
+hf download Qwen/Qwen2.5-0.5B-Instruct --local-dir ./qwen_local
+```
+
+The embedding model (`all-MiniLM-L6-v2`) downloads automatically the first time. After that the app runs offline (web search aside).
+
+### 4. Load the cybersecurity knowledge
+
+```bash
+python ingest_folder.py knowledge/cybersecurity --urls-file knowledge/cyber_urls.txt
+```
+
+### 5. Run the server
 
 ```bash
 python server.py
 ```
 
-### 5. Launch the Client
-
-Open `index.html` in your web browser. You can now chat locally or upload `.txt` / `.pdf` files to query your custom documents in real time.
+Open http://127.0.0.1:8000 in your browser.
 
 ---
+
+## Adding your own knowledge
+
+Drop notes, CTF write-ups or PDFs into `knowledge/cybersecurity/` (or any folder) and load them:
+
+```bash
+python ingest_folder.py knowledge/cybersecurity                    # a folder of .txt .md .pdf .html
+python ingest_folder.py --url https://www.kali.org/tools/hashcat/  # a single web page or PDF
+python ingest_folder.py --urls-file knowledge/cyber_urls.txt       # a list of URLs
+python ingest_folder.py --list                                     # what is indexed
+python ingest_folder.py --remove kali_linux.md                     # remove a source
+```
+
+Re-running is safe: a document that is loaded again replaces its old chunks. Restart `server.py` afterwards. You can also upload files from the chat page.
+
+Pages that are rendered with JavaScript come back empty. That is why the OWASP Top 10 is loaded from its Markdown files on GitHub and not from owasp.org.
+
+---
+
+## Configuration
+
+| Setting | Where | Default |
+|---|---|---|
+| Model file | `GGUF_PATH` in `llm_backend.py` | `gguf_models/qwen2.5-1.5b-instruct-q4_k_m.gguf` |
+| Context window | `N_CTX` in `llm_backend.py` | 2048 tokens |
+| System prompt | `SYSTEM_PROMPT` in `server.py` | cybersecurity assistant |
+| Retrieval cut-off | `score_threshold` in `knowledge_base.py` | 0.72 cosine distance (lower = stricter) |
+| Chunk size | `chunk_text` in `knowledge_base.py` | 150 words, 25 overlap |
+
+Chats are logged to `chat_log.jsonl` (git-ignored) for review only. They are unverified model output, so don't fine-tune on them.
+
+---
+
+## Limitations
+
+- A 1.5B model sometimes mixes up flag details or replies in English to Roman Urdu questions. Check commands before running them.
+- The embedder is English-only, so Urdu questions may not find English documents. `paraphrase-multilingual-MiniLM-L12-v2` fixes this at the cost of about 600 MB more RAM.
+- A larger model (e.g. 3–4B) answers better but runs about half as fast on CPU.
+
+---
+
+## Legal
+
+Use the techniques and tools described here only on systems you own or have written permission to test.
 
 ## License
 

@@ -7,3 +7,6 @@ sentence-transformers
 pypdf
 python-multipart
 pydantic
+llama-cpp-python
+beautifulsoup4
+huggingface_hub
