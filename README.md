@@ -77,8 +77,8 @@ User question / uploaded document (.txt .md .pdf .html)
 ### 2. Set up the environment
 
 ```bash
-git clone https://github.com/mubashir1255/local-rag-llm-assistant.git
-cd local-rag-llm-assistant
+git clone https://github.com/mubashir1255/kali-rag-assistant.git
+cd kali-rag-assistant
 
 python3 -m venv venv
 source venv/bin/activate
