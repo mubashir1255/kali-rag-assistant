@@ -6,7 +6,6 @@ A private, offline-first AI chatbot for learning cybersecurity and Kali Linux. I
 ![llama.cpp](https://img.shields.io/badge/llama.cpp-GGUF-orange)
 ![FastAPI](https://img.shields.io/badge/FastAPI-0.110+-green?logo=fastapi)
 ![ChromaDB](https://img.shields.io/badge/VectorDB-ChromaDB-purple)
-![License](https://img.shields.io/badge/License-MIT-green)
 
 ---
 
@@ -159,7 +158,3 @@ Chats are logged to `chat_log.jsonl` (git-ignored) for review only. They are unv
 ## Legal
 
 Use the techniques and tools described here only on systems you own or have written permission to test.
-
-## License
-
-This project is licensed under the MIT License.
