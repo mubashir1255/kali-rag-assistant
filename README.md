@@ -40,7 +40,7 @@ User question / uploaded document (.txt .md .pdf .html)
 - **Runs on a normal laptop:** Qwen2.5-3B quantised to 4-bit (Q4_K_M) needs no GPU. The whole server uses about 4 GB of RAM; the lighter 1.5B model is an option for smaller machines.
 - **Cybersecurity assistant:** the system prompt asks for step-by-step explanations with exact commands, what each flag does, and how to defend against the attack. It assumes you are working in a lab, a CTF or on systems you are authorised to test.
 - **Answers grounded in your documents:** retrieved chunks are labelled with their source, and the model is told to say "I don't know" when the reference does not contain the answer.
-- **Ships with a Kali Linux knowledge pack:** a hand-written Kali reference (setup, nmap, Metasploit, Burp, sqlmap, Hashcat, Hydra, aircrack-ng, privilege escalation, Active Directory, OSINT, forensics, practice labs) plus the OWASP Top 10 and official Kali tool pages.
+- **Ships with a Kali Linux knowledge pack:** a hand-written Kali reference (setup, nmap, Metasploit, Burp, sqlmap, Hashcat, Hydra, aircrack-ng, privilege escalation, Active Directory, OSINT, forensics, practice labs), a history of hacking (phone phreaking, the Morris worm, Kevin Mitnick, Stuxnet, WannaCry and more), plus the OWASP Top 10 and official Kali tool pages.
 - **Smart web search:** only runs for factual or time-sensitive questions. It combines DuckDuckGo snippets with the intro paragraph of the best-matching Wikipedia article.
 - **Long chats never overflow the context:** older messages are dropped automatically to fit the 2048-token window.
 - **Streaming replies** over Server-Sent Events, with in-browser uploads of `.txt`, `.md`, `.pdf` and `.html` files.
