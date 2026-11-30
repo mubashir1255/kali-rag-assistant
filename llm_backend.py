@@ -31,7 +31,10 @@ def _load():
         _llm = Llama(
             model_path=GGUF_PATH,
             n_ctx=N_CTX,
-            n_threads=os.cpu_count() or 4,
+            # Writing the answer runs fastest on physical cores only (4 on an i5-1035G1),
+            # reading the prompt runs fastest on all hardware threads (8).
+            n_threads=int(os.environ.get("N_THREADS", max(1, (os.cpu_count() or 4) // 2))),
+            n_threads_batch=os.cpu_count() or 4,
             verbose=False
         )
         _backend = "gguf"

@@ -146,6 +146,7 @@ Pages that are rendered with JavaScript come back empty. That is why the OWASP T
 |---|---|---|
 | Model file | `GGUF_PATH` environment variable or `llm_backend.py` | `gguf_models/qwen2.5-3b-instruct-q4_k_m.gguf` |
 | Context window | `N_CTX` in `llm_backend.py` | 2048 tokens |
+| CPU threads | `N_THREADS` environment variable | half the hardware threads for writing the answer, all of them for reading the prompt |
 | System prompt | `SYSTEM_PROMPT` in `server.py` | cybersecurity assistant |
 | Retrieval cut-off | `score_threshold` in `knowledge_base.py` | 0.72 cosine distance (lower = stricter) |
 | Chunk size | `chunk_text` in `knowledge_base.py` | 150 words, 25 overlap |
