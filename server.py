@@ -160,6 +160,8 @@ def stream_tokens(history: List[dict], use_rag: bool, use_web_search: bool, max_
             f"Reference information:\n{retrieved_context}\n\n"
             f"Question: {last_user_query}\n"
             "Answer using only the reference information above, concisely and in the same language as the question. "
+            "Only state a fact if the reference says it about exactly the thing asked. "
+            "A detail about one user, host or account (for example a password) is not a detail about another one. "
             "If the reference does not contain the answer, say that you don't know instead of guessing."
         )
         formatted_messages.append({"role": "user", "content": prompt_with_context})

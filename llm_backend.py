@@ -12,7 +12,8 @@ N_CTX = 2048
 # llama.cpp / HF generate are not safe to call from two requests at once.
 _gen_lock = threading.Lock()
 
-GGUF_PATH = "./gguf_models/qwen2.5-1.5b-instruct-q4_k_m.gguf"
+# Override with the GGUF_PATH environment variable, e.g. to try the 3B model.
+GGUF_PATH = os.environ.get("GGUF_PATH", "./gguf_models/qwen2.5-3b-instruct-q4_k_m.gguf")
 HF_MODEL_PATH = "./qwen_local"  # 0.5B fallback
 
 _llm = None
@@ -25,7 +26,7 @@ def _load():
     global _llm, _backend, _tokenizer, _model
 
     if os.path.exists(GGUF_PATH):
-        print(f"[Backend] Loading Qwen2.5-1.5B Q4_K_M via llama.cpp ({GGUF_PATH})...")
+        print(f"[Backend] Loading GGUF model via llama.cpp ({GGUF_PATH})...")
         from llama_cpp import Llama
         _llm = Llama(
             model_path=GGUF_PATH,
@@ -34,7 +35,7 @@ def _load():
             verbose=False
         )
         _backend = "gguf"
-        print("[Backend] Qwen2.5-1.5B Q4_K_M (llama.cpp) ready! ~900MB RAM, ~18 tok/s")
+        print(f"[Backend] {os.path.basename(GGUF_PATH)} (llama.cpp) ready!")
     else:
         print(f"[Backend] GGUF not found, falling back to HF Transformers ({HF_MODEL_PATH})...")
         import torch

@@ -1,6 +1,6 @@
 # Local RAG Cybersecurity Assistant
 
-A private, offline-first AI chatbot for learning cybersecurity and Kali Linux. It runs **Qwen2.5-1.5B-Instruct** locally on the CPU through llama.cpp, streams answers to a web UI, and grounds them in your own documents (ChromaDB retrieval) or a live web search when needed. It answers in English, Roman Urdu or Urdu.
+A private, offline-first AI chatbot for learning cybersecurity and Kali Linux. It runs **Qwen2.5-3B-Instruct** locally on the CPU through llama.cpp, streams answers to a web UI, and grounds them in your own documents (ChromaDB retrieval) or a live web search when needed. It answers in English, Roman Urdu or Urdu.
 
 ![Python](https://img.shields.io/badge/Python-3.12-blue?logo=python)
 ![llama.cpp](https://img.shields.io/badge/llama.cpp-GGUF-orange)
@@ -28,7 +28,7 @@ User question / uploaded document (.txt .md .pdf .html)
                │    → DuckDuckGo + Wikipedia intro
                ▼
    ┌───────────────────────┐
-   │ Qwen2.5-1.5B Q4_K_M   │  llm_backend.py (llama.cpp, CPU)
+   │ Qwen2.5-3B Q4_K_M     │  llm_backend.py (llama.cpp, CPU)
    │ cybersecurity prompt  │  falls back to HF Transformers (Qwen2.5-0.5B)
    └───────────────────────┘
 ```
@@ -37,7 +37,7 @@ User question / uploaded document (.txt .md .pdf .html)
 
 ## Key Features
 
-- **Runs on a normal laptop:** Qwen2.5-1.5B quantised to 4-bit (Q4_K_M) needs about 1 GB of RAM and no GPU.
+- **Runs on a normal laptop:** Qwen2.5-3B quantised to 4-bit (Q4_K_M) needs no GPU. The whole server uses about 4 GB of RAM; the lighter 1.5B model is an option for smaller machines.
 - **Cybersecurity assistant:** the system prompt asks for step-by-step explanations with exact commands, what each flag does, and how to defend against the attack. It assumes you are working in a lab, a CTF or on systems you are authorised to test.
 - **Answers grounded in your documents:** retrieved chunks are labelled with their source, and the model is told to say "I don't know" when the reference does not contain the answer.
 - **Ships with a Kali Linux knowledge pack:** a hand-written Kali reference (setup, nmap, Metasploit, Burp, sqlmap, Hashcat, Hydra, aircrack-ng, privilege escalation, Active Directory, OSINT, forensics, practice labs) plus the OWASP Top 10 and official Kali tool pages.
@@ -71,7 +71,7 @@ User question / uploaded document (.txt .md .pdf .html)
 
 ### 1. Prerequisites
 - Python 3.10 or higher
-- About 2 GB of free RAM
+- About 4 GB of free RAM (about 3 GB with the 1.5B model)
 - Linux, macOS, or Windows (WSL2 recommended)
 
 ### 2. Set up the environment
@@ -88,7 +88,14 @@ pip install -r requirements.txt
 ### 3. Download the model
 
 ```bash
+hf download Qwen/Qwen2.5-3B-Instruct-GGUF qwen2.5-3b-instruct-q4_k_m.gguf --local-dir ./gguf_models
+```
+
+On a machine with less RAM, use the 1.5B model instead. It is about twice as fast but makes more mistakes:
+
+```bash
 hf download Qwen/Qwen2.5-1.5B-Instruct-GGUF qwen2.5-1.5b-instruct-q4_k_m.gguf --local-dir ./gguf_models
+GGUF_PATH=./gguf_models/qwen2.5-1.5b-instruct-q4_k_m.gguf python server.py
 ```
 
 If the GGUF file is missing, the server falls back to Hugging Face Transformers with `./qwen_local` (Qwen2.5-0.5B-Instruct):
@@ -137,7 +144,7 @@ Pages that are rendered with JavaScript come back empty. That is why the OWASP T
 
 | Setting | Where | Default |
 |---|---|---|
-| Model file | `GGUF_PATH` in `llm_backend.py` | `gguf_models/qwen2.5-1.5b-instruct-q4_k_m.gguf` |
+| Model file | `GGUF_PATH` environment variable or `llm_backend.py` | `gguf_models/qwen2.5-3b-instruct-q4_k_m.gguf` |
 | Context window | `N_CTX` in `llm_backend.py` | 2048 tokens |
 | System prompt | `SYSTEM_PROMPT` in `server.py` | cybersecurity assistant |
 | Retrieval cut-off | `score_threshold` in `knowledge_base.py` | 0.72 cosine distance (lower = stricter) |
@@ -149,9 +156,9 @@ Chats are logged to `chat_log.jsonl` (git-ignored) for review only. They are unv
 
 ## Limitations
 
-- A 1.5B model sometimes mixes up flag details or replies in English to Roman Urdu questions. Check commands before running them.
+- Small models (3B and 1.5B) sometimes mix up details, for example giving one user's password as another's, or reply in English to Roman Urdu questions. Check passwords, flags and commands against your notes before using them.
 - The embedder is English-only, so Urdu questions may not find English documents. `paraphrase-multilingual-MiniLM-L12-v2` fixes this at the cost of about 600 MB more RAM.
-- A larger model (e.g. 3–4B) answers better but runs about half as fast on CPU.
+- The 3B model takes about 20 seconds per answer on a laptop CPU. The 1.5B model is about twice as fast but less accurate.
 
 ---
 
