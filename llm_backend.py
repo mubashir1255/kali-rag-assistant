@@ -55,6 +55,15 @@ def get_backend() -> str:
     return _backend or "unknown"
 
 
+def get_model_name() -> str:
+    """Human-readable name of the loaded model, e.g. 'qwen2.5-3b-instruct-q4_k_m'."""
+    if _backend == "gguf":
+        return os.path.splitext(os.path.basename(GGUF_PATH))[0]
+    if _backend == "hf":
+        return "Qwen2.5-0.5B (Transformers)"
+    return "unknown"
+
+
 def count_tokens(text: str) -> int:
     if _backend == "gguf":
         return len(_llm.tokenize(text.encode("utf-8"), add_bos=False))

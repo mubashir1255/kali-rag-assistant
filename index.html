@@ -131,7 +131,7 @@
 
 <div class="chat-container">
   <div class="chat-header">
-    <div class="chat-title">Local Chat Assistant (Qwen2.5-0.5B)</div>
+    <div class="chat-title" id="chatTitle">Local Chat Assistant</div>
     <div class="header-actions">
       <label style="font-size: 0.8rem; color: #94a3b8; display: flex; align-items: center; gap: 6px; cursor: pointer; user-select: none;">
         <input type="checkbox" id="webSearchToggle" checked>
@@ -157,6 +157,13 @@
 <script>
   let chatHistory = [];
   const API_BASE = window.location.origin.startsWith("http") ? "" : "http://127.0.0.1:8000";
+
+  fetch(`${API_BASE}/model`)
+    .then(r => r.json())
+    .then(info => {
+      document.getElementById("chatTitle").textContent = `Local Chat Assistant (${info.model})`;
+    })
+    .catch(() => {});
 
   function appendMessage(role, text) {
     const box = document.getElementById("chatBox");

@@ -30,6 +30,11 @@ def serve_index():
 llm_backend.load()
 print(f"Active backend: {llm_backend.get_backend()}")
 
+
+@app.get("/model")
+def model_info():
+    return {"backend": llm_backend.get_backend(), "model": llm_backend.get_model_name()}
+
 class Message(BaseModel):
     role: str
     content: str
